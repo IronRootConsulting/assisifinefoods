@@ -156,7 +156,8 @@
               </div>
               <div class="field">
                 <label for="phone">Phone <span>(optional)</span></label>
-                <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="60">
+                <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(239) 555-0123" aria-describedby="phone-hint">
+                <small id="phone-hint" class="field-hint">US numbers format as you type. For international, start with +.</small>
               </div>
               <div class="field full">
                 <label for="category">Product interest</label>
