@@ -88,6 +88,34 @@
     });
   }
 
+  const success = document.getElementById("inquiry-success");
+  const again = document.getElementById("inquiry-again");
+
+  function showSuccess(values) {
+    if (!success) {
+      status.textContent = "Thank you. We received your inquiry. Our standard response time is 1 to 2 business days.";
+      return;
+    }
+    const first = (values.name || "").split(/\s+/)[0];
+    document.getElementById("success-name").textContent = first ? ", " + first : "";
+    document.getElementById("success-category").textContent =
+      values.category && values.category !== "Other" ? " about " + values.category.charAt(0).toLowerCase() + values.category.slice(1) : "";
+    document.getElementById("success-email").textContent = values.email;
+    form.hidden = true;
+    success.hidden = false;
+    success.scrollIntoView({ behavior: "smooth", block: "center" });
+    success.focus({ preventScroll: true });
+  }
+
+  if (again) {
+    again.addEventListener("click", () => {
+      success.hidden = true;
+      form.hidden = false;
+      if (typeof showPhoneState === "function") showPhoneState(false);
+      document.getElementById("name").focus();
+    });
+  }
+
   function resetCheck() {
     token = "";
     if (widgetId !== null && window.turnstile) window.turnstile.reset(widgetId);
@@ -152,7 +180,8 @@
         return;
       }
       form.reset();
-      status.textContent = "Thank you. We received your inquiry. Our standard response time is 1 to 2 business days.";
+      status.textContent = "";
+      showSuccess(values);
     } catch {
       fail(genericError);
     } finally {

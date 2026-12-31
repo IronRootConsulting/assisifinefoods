@@ -82,6 +82,16 @@ dd { overflow-wrap: anywhere; }
 .field textarea { resize: vertical; min-height: 132px; }
 .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--espresso); outline-offset: 1px; }
 .inquiry-form .button { width: 100%; margin-top: 24px; }
+.inquiry-success { min-width: 0; background: var(--cream); border: 1px solid var(--taupe); border-top: 4px solid var(--sage); padding: 32px 22px; text-align: center; }
+.inquiry-success:focus { outline: none; }
+.inquiry-success .success-mark { display: block; margin: 0 auto 14px; width: 64px; height: 64px; object-fit: contain; }
+.inquiry-success .success-heading { margin: 0 0 12px; font-family: var(--serif, "Cormorant Garamond", Georgia, serif); font-size: clamp(30px, 7vw, 40px); font-weight: 600; line-height: 1.1; }
+.inquiry-success p { margin: 0 auto 14px; max-width: 34ch; overflow-wrap: anywhere; }
+.inquiry-success .success-small { font-size: 14px; color: var(--sage); }
+.inquiry-success .success-small a { color: var(--espresso); }
+.inquiry-success .button { width: 100%; margin-top: 10px; }
+.button-outline { background: var(--cream); color: var(--espresso); }
+.button-outline:hover:not(:disabled) { background: var(--espresso); color: var(--cream); }
 #turnstile:not(:empty) { margin-top: 20px; }
 .form-status:not(:empty) { margin-top: 16px; font-size: 14px; }
 .honeypot { position: absolute; left: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
